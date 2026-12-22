@@ -5,11 +5,6 @@
 通过一条 Modbus 请求读取 10 个保持寄存器，在同一个窗口中查看设备状态、分级告警和最近 60 秒的趋势。项目附带本机模拟器，可以直接演示设备掉线、超时和恢复。
 
 
-## 项目运行截图
-
-![项目运行截图](docs/images/monitor.png)
-![项目运行截图](docs/images/trends.png)
-
 ## 快速体验
 
 1. 用 Qt Creator 打开仓库根目录的 [CMakeLists.txt](CMakeLists.txt)。选择安装了 Serial Bus 和 Serial Port 的 Qt 6.5 或更新版本，指定新的构建目录。运行目标是 `demo`。
@@ -58,9 +53,3 @@ ctest --test-dir build --output-on-failure
 ```
 
 [GitHub Actions 工作流](.github/workflows/ci.yml) 会在推送和拉取请求时构建并执行 5 组测试。30 分钟连续采集测试可按需启用。原版在 Linux、Qt 6.8.3 和本机模拟设备上以 1 秒周期完成 1,801 次成功读取，含连接后的首次立即读取。[查看逐分钟记录](docs/results/soak.txt)
-
-## 使用范围
-
-当前版本只读单台设备，使用功能码 03、站号 1、偏移 0 至 9。温度和压力的单位、映射与阈值为演示约定，详见[寄存器表](docs/architecture.md)。验证使用本机模拟设备，尚未进行真实 PLC 联调。
-
-选题参考 [Qt6_IndustrialMonitorDemo](https://github.com/xqj6666/Qt6_IndustrialMonitorDemo)。
