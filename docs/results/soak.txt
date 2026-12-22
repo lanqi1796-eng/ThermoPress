@@ -1,0 +1,51 @@
+2: Environment variables:
+2:  DEMO_SOAK_SECONDS=1800
+2:  QTEST_FUNCTION_TIMEOUT=2050000
+2: Test timeout computed to be: 2100
+2: ********* Start testing of FlowTest *********
+2: Config: Using QtTest library 6.8.3, Qt 6.8.3 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 10.3.1 20210422 (Red Hat 10.3.1-1)), debian 13
+2: PASS   : FlowTest::initTestCase()
+2: QINFO  : FlowTest::stability() Qt 6.8.3 sampling 1000 ms "2026-12-22T20:04:19"
+2: QINFO  : FlowTest::stability() 0 "发送 1   成功 1   失败 0   跳过 0" rows 5
+2: QINFO  : FlowTest::stability() 60 "发送 61   成功 61   失败 0   跳过 0" rows 17
+2: QINFO  : FlowTest::stability() 120 "发送 121   成功 120   失败 0   跳过 0" rows 30
+2: QINFO  : FlowTest::stability() 180 "发送 181   成功 181   失败 0   跳过 0" rows 43
+2: QINFO  : FlowTest::stability() 240 "发送 241   成功 241   失败 0   跳过 0" rows 56
+2: QINFO  : FlowTest::stability() 300 "发送 301   成功 301   失败 0   跳过 0" rows 69
+2: QINFO  : FlowTest::stability() 360 "发送 361   成功 361   失败 0   跳过 0" rows 81
+2: QINFO  : FlowTest::stability() 420 "发送 421   成功 421   失败 0   跳过 0" rows 95
+2: QINFO  : FlowTest::stability() 480 "发送 481   成功 481   失败 0   跳过 0" rows 108
+2: QINFO  : FlowTest::stability() 540 "发送 541   成功 541   失败 0   跳过 0" rows 120
+2: QINFO  : FlowTest::stability() 600 "发送 601   成功 601   失败 0   跳过 0" rows 133
+2: QINFO  : FlowTest::stability() 660 "发送 661   成功 661   失败 0   跳过 0" rows 146
+2: QINFO  : FlowTest::stability() 720 "发送 721   成功 721   失败 0   跳过 0" rows 159
+2: QINFO  : FlowTest::stability() 780 "发送 781   成功 781   失败 0   跳过 0" rows 172
+2: QINFO  : FlowTest::stability() 840 "发送 841   成功 841   失败 0   跳过 0" rows 185
+2: QINFO  : FlowTest::stability() 900 "发送 901   成功 901   失败 0   跳过 0" rows 198
+2: QINFO  : FlowTest::stability() 960 "发送 961   成功 961   失败 0   跳过 0" rows 210
+2: QINFO  : FlowTest::stability() 1020 "发送 1021   成功 1021   失败 0   跳过 0" rows 224
+2: QINFO  : FlowTest::stability() 1080 "发送 1080   成功 1080   失败 0   跳过 0" rows 237
+2: QINFO  : FlowTest::stability() 1140 "发送 1141   成功 1141   失败 0   跳过 0" rows 249
+2: QINFO  : FlowTest::stability() 1200 "发送 1200   成功 1200   失败 0   跳过 0" rows 262
+2: QINFO  : FlowTest::stability() 1260 "发送 1261   成功 1261   失败 0   跳过 0" rows 275
+2: QINFO  : FlowTest::stability() 1320 "发送 1321   成功 1321   失败 0   跳过 0" rows 288
+2: QINFO  : FlowTest::stability() 1380 "发送 1381   成功 1381   失败 0   跳过 0" rows 301
+2: QINFO  : FlowTest::stability() 1440 "发送 1441   成功 1441   失败 0   跳过 0" rows 314
+2: QINFO  : FlowTest::stability() 1500 "发送 1501   成功 1501   失败 0   跳过 0" rows 327
+2: QINFO  : FlowTest::stability() 1560 "发送 1561   成功 1561   失败 0   跳过 0" rows 339
+2: QINFO  : FlowTest::stability() 1620 "发送 1621   成功 1621   失败 0   跳过 0" rows 353
+2: QINFO  : FlowTest::stability() 1680 "发送 1681   成功 1681   失败 0   跳过 0" rows 366
+2: QINFO  : FlowTest::stability() 1740 "发送 1741   成功 1741   失败 0   跳过 0" rows 378
+2: QINFO  : FlowTest::stability() complete 1800 s "发送 1801   成功 1801   失败 0   跳过 0" "2026-12-22T20:34:20"
+2: PASS   : FlowTest::stability()
+2: PASS   : FlowTest::cleanupTestCase()
+2: Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 1801293ms
+2: ********* Finished testing of FlowTest *********
+1/1 Test #2: demo_soak ........................   Passed  1801.32 sec
+
+The following tests passed:
+	demo_soak
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) = 1801.33 sec

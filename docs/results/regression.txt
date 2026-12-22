@@ -1,0 +1,84 @@
+2026-12-22 | Linux x86-64 | Qt 6.8.3 | Release
+    Start 4: demo_read
+    Start 5: demo_storage
+1/5 Test #5: demo_storage .....................   Passed    0.82 sec
+    Start 1: demo_cycles
+2/5 Test #1: demo_cycles ......................   Passed    0.71 sec
+    Start 3: demo_ui
+3/5 Test #3: demo_ui ..........................   Passed    0.14 sec
+    Start 2: demo_rules
+4/5 Test #2: demo_rules .......................   Passed    0.00 sec
+5/5 Test #4: demo_read ........................   Passed   20.33 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  20.33 sec
+
+Debug | ASan + UBSan | ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 | UBSAN_OPTIONS=halt_on_error=1
+    Start 1: demo_cycles
+1/5 Test #1: demo_cycles ......................   Passed    0.68 sec
+    Start 2: demo_rules
+2/5 Test #2: demo_rules .......................   Passed    0.02 sec
+    Start 3: demo_ui
+3/5 Test #3: demo_ui ..........................   Passed    0.22 sec
+    Start 4: demo_read
+4/5 Test #4: demo_read ........................   Passed   20.51 sec
+    Start 5: demo_storage
+5/5 Test #5: demo_storage .....................   Passed    0.89 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  22.32 sec
+
+Linux Qt + unpacked Python tools, 300 ms interval
+36 420 102 103 104 105 106 107 108 109
+PASS   10/10
+PASS initial ten registers 11 ms
+simulator > 51 720
+PASS warning + high 303 ms
+simulator > 36 420
+PASS two recoveries 304 ms
+simulator > error
+PASS exception 0x02 293 ms
+PASS valid after exception 303 ms
+simulator > short
+PASS short reply invalid 328 ms
+PASS valid after short reply 275 ms
+simulator > timeout3
+PASS 3 timeouts 3748 ms
+PASS resumed after timeouts 3003 ms
+simulator > drop
+PASS lost connection 303 ms
+PASS resumed after drop 3003 ms
+simulator > silent
+PASS stops after three reconnects 23058 ms
+simulator > ok
+PASS can start again 10 ms
+PASS restore settings 0 ms
+PASS manual connected 10 ms
+PASS manual reading 10 ms
+simulator > q
+PASS all
+
+100 ms | stopped at a fixed time during an in-flight request
+120 s 发送 1200   成功 1200   失败 0   跳过 0 visible rows 500
+FC03 1201 errors 0 connections 1
+发送 1200   成功 1200   失败 0   跳过 0 alarms 600 normal 599 file rows 1229 visible rows 500 same tail true
+
+100 ms | stopped after the matching response | ASan + UBSan
+10 s 发送 100   成功 100   失败 0   跳过 0 visible rows 106
+20 s 发送 200   成功 200   失败 0   跳过 0 visible rows 208
+30 s 发送 300   成功 300   失败 0   跳过 0 visible rows 310
+40 s 发送 400   成功 400   失败 0   跳过 0 visible rows 412
+50 s 发送 500   成功 500   失败 0   跳过 0 visible rows 500
+60 s 发送 600   成功 600   失败 0   跳过 0 visible rows 500
+70 s 发送 700   成功 700   失败 0   跳过 0 visible rows 500
+80 s 发送 800   成功 800   失败 0   跳过 0 visible rows 500
+90 s 发送 900   成功 900   失败 0   跳过 0 visible rows 500
+100 s 发送 1000   成功 1000   失败 0   跳过 0 visible rows 500
+110 s 发送 1100   成功 1100   失败 0   跳过 0 visible rows 500
+120 s 发送 1200   成功 1200   失败 0   跳过 0 visible rows 500
+stop after a completed sample at 120014 ms
+FC03 1201 errors 0 connections 1
+发送 1201   成功 1201   失败 0   跳过 0 alarms 600 normal 600 file rows 1230 visible rows 500 same tail true
+PASS

@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>946</width>
+    <height>774</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>650</width>
+    <height>520</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>工业设备数据采集与监控系统</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="leftMargin">
+     <number>18</number>
+    </property>
+    <property name="topMargin">
+     <number>12</number>
+    </property>
+    <property name="rightMargin">
+     <number>18</number>
+    </property>
+    <property name="bottomMargin">
+     <number>12</number>
+    </property>
+    <property name="spacing">
+     <number>12</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="titleLayout">
+      <property name="spacing">
+       <number>14</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="pageTitle">
+        <property name="text">
+         <string>温度与压力监控</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="protocolLabel">
+        <property name="text">
+         <string>Modbus TCP</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="titleSpace">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>30</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="stateLabel">
+        <property name="text">
+         <string>未连接</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="handleWidth">
+       <number>6</number>
+      </property>
+      <property name="childrenCollapsible">
+       <bool>false</bool>
+      </property>
+      <widget class="QTabWidget" name="tabWidget">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>272</height>
+        </size>
+       </property>
+       <property name="currentIndex">
+        <number>0</number>
+       </property>
+       <widget class="QWidget" name="monitorPage">
+        <attribute name="title">
+         <string>设备监控</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="monitorLayout">
+         <property name="leftMargin">
+          <number>14</number>
+         </property>
+         <property name="topMargin">
+          <number>10</number>
+         </property>
+         <property name="rightMargin">
+          <number>14</number>
+         </property>
+         <property name="bottomMargin">
+          <number>14</number>
+         </property>
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="registerHeader">
+           <property name="spacing">
+            <number>16</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="registerTitle">
+             <property name="text">
+              <string>保持寄存器</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="unitLabel">
+             <property name="text">
+              <string>设备 ID</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="deviceSpace">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>30</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="endpointLabel">
+             <property name="text">
+              <string>127.0.0.1:502</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="commandLayout">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="connectButton">
+             <property name="text">
+              <string>连接设备</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="disconnectButton">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="text">
+              <string>断开连接</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="readButton">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="toolTip">
+              <string>手动读取偏移 0 到 9 的保持寄存器</string>
+             </property>
+             <property name="text">
+              <string>读取数据</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="commandSpace">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>16</width>
+               <height>16</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="readStatusLabel">
+             <property name="text">
+              <string>未读取</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="registerTable">
+           <property name="editTriggers">
+            <set>QAbstractItemView::NoEditTriggers</set>
+           </property>
+           <property name="selectionMode">
+            <enum>QAbstractItemView::SingleSelection</enum>
+           </property>
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectRows</enum>
+           </property>
+           <property name="sortingEnabled">
+            <bool>false</bool>
+           </property>
+           <attribute name="verticalHeaderVisible">
+            <bool>false</bool>
+           </attribute>
+           <attribute name="verticalHeaderDefaultSectionSize">
+            <number>30</number>
+           </attribute>
+           <column>
+            <property name="text">
+             <string>地址偏移</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>寄存器编号</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>测量项</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>原始值</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>单位</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>状态</string>
+            </property>
+           </column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="chartPage">
+        <attribute name="title">
+         <string>数据曲线</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="chartLayout">
+         <item>
+          <widget class="TrendWidget" name="trendWidget" native="true">
+           <property name="toolTip">
+            <string>横轴为相对当前的秒数。采集失败时保留空缺。</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="configPage">
+        <attribute name="title">
+         <string>参数配置</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="configLayout">
+         <property name="leftMargin">
+          <number>22</number>
+         </property>
+         <property name="topMargin">
+          <number>20</number>
+         </property>
+         <property name="rightMargin">
+          <number>22</number>
+         </property>
+         <property name="bottomMargin">
+          <number>14</number>
+         </property>
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="configTitle">
+           <property name="text">
+            <string>设备与采集参数</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="ipLayout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="ipLabel">
+             <property name="text">
+              <string>IPv4 地址</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>96</width>
+               <height>0</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="ipEdit">
+             <property name="minimumSize">
+              <size>
+               <width>225</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string notr="true">127.0.0.1</string>
+             </property>
+             <property name="placeholderText">
+              <string>例如 127.0.0.1</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="ipSpace">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>30</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="portLayout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="portLabel">
+             <property name="text">
+              <string>端口</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>96</width>
+               <height>0</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSpinBox" name="portSpin">
+             <property name="minimumSize">
+              <size>
+               <width>225</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="buttonSymbols">
+              <enum>QAbstractSpinBox::NoButtons</enum>
+             </property>
+             <property name="minimum">
+              <number>1</number>
+             </property>
+             <property name="maximum">
+              <number>65535</number>
+             </property>
+             <property name="value">
+              <number>502</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="portSpace">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>30</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="pollLayout">
+           <item>
+            <widget class="QCheckBox" name="autoCheck">
+             <property name="minimumSize"><size><width>96</width><height>0</height></size></property>
+             <property name="text"><string>自动采集</string></property>
+             <property name="toolTip"><string>取消勾选后，连接成功时仅手动读取。</string></property>
+             <property name="checked"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSpinBox" name="intervalSpin">
+             <property name="minimumSize"><size><width>225</width><height>0</height></size></property>
+             <property name="toolTip"><string>两次自动采集之间的间隔</string></property>
+             <property name="prefix"><string>周期  </string></property>
+             <property name="suffix"><string> ms</string></property>
+             <property name="minimum"><number>100</number></property>
+             <property name="maximum"><number>10000</number></property>
+             <property name="singleStep"><number>100</number></property>
+             <property name="value"><number>1000</number></property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="pollSpace">
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+             <property name="sizeHint" stdset="0"><size><width>30</width><height>10</height></size></property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QLabel" name="settingsHint">
+           <property name="text">
+            <string>点击应用参数或连接设备时保存，启动时自动载入。</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="settingsButtons">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="applyButton">
+             <property name="text">
+              <string>应用参数</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="buttonSpace">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>30</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="belowForm">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>10</width>
+             <height>30</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="logPanel">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>118</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="logLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>6</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>6</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="logHeader">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="logTitle">
+            <property name="text">
+             <string>运行日志</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="logSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>30</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="totalsLabel">
+            <property name="text"><string>发送 0   成功 0   失败 0   跳过 0</string></property>
+            <property name="toolTip"><string>本次连接的请求统计。上一条还未完成时，跳过本轮定时采集。</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="clearLogButton">
+            <property name="text">
+             <string>清空日志</string>
+            </property>
+            <property name="toolTip">
+             <string>只清空界面日志，保留本地文件（Ctrl+L）</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="logView">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+          <property name="maximumBlockCount">
+           <number>500</number>
+          </property>
+          <property name="placeholderText">
+           <string>暂无日志</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="menu_3">
+    <property name="title">
+     <string>菜单</string>
+    </property>
+    <addaction name="actionDataFolder" />
+    <addaction name="actionClear" />
+    <addaction name="separator" />
+    <addaction name="actionExit" />
+   </widget>
+   <addaction name="menu_3" />
+  </widget>
+  <widget class="QStatusBar" name="statusbar" />
+  <action name="actionDataFolder">
+   <property name="text">
+    <string>打开配置和日志目录</string>
+   </property>
+  </action>
+  <action name="actionClear">
+   <property name="text">
+    <string>清空日志</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+L</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>退出</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Q</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>TrendWidget</class>
+   <extends>QWidget</extends>
+   <header>trendwidget.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources />
+ <connections>
+  <connection>
+   <sender>autoCheck</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>intervalSpin</receiver>
+   <slot>setEnabled(bool)</slot>
+  </connection>
+  <connection>
+   <sender>clearLogButton</sender>
+   <signal>clicked()</signal>
+   <receiver>logView</receiver>
+   <slot>clear()</slot>
+  </connection>
+  <connection>
+   <sender>actionClear</sender>
+   <signal>triggered()</signal>
+   <receiver>logView</receiver>
+   <slot>clear()</slot>
+  </connection>
+  <connection>
+   <sender>actionExit</sender>
+   <signal>triggered()</signal>
+   <receiver>MainWindow</receiver>
+   <slot>close()</slot>
+  </connection>
+ </connections>
+</ui>
